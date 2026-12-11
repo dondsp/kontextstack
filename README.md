@@ -96,14 +96,13 @@ node bin/kontextstack.js doctor
 For the implementation-kit evaluation prerelease, choose it explicitly:
 
 ```bash
-npm install --global kontextstack@0.6.0-alpha.1
+npm install --global kontextstack@0.6.0-alpha.2
 kontextstack doctor
 ```
 
 The `next` channel is for evaluation; `latest` remains the stable planning
-foundation. See [prerelease scope and evidence](docs/releases/0.6.0-alpha.1.md).
-The remaining v0.6 capability ports and ContextKraft guide activation are not
-included. Existing customized records still produce upgrade conflicts.
+foundation. See the [alpha.2 implementation-kit scope and release evidence](docs/releases/0.6.0-alpha.2.md).
+Existing customized records still produce upgrade conflicts.
 
 Install the public package globally:
 

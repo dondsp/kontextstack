@@ -1,12 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { access, readFile, rm, writeFile } from "node:fs/promises";
+import { access, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createPlan, publicPlan } from "../src/planning/create-plan.js";
 import { applyApprovedPlan } from "../src/planning/apply-plan.js";
 import { verifyProject } from "../src/verification/verify-project.js";
 import { verifyProjectModules } from "../src/modules/lifecycle.js";
 import { GENERATED_PATHS } from "../src/core/constants.js";
+import { sha256 } from "../src/core/json.js";
+import { inspectDesignSystem } from "../src/inspection/design-system.js";
 import { buildChatgptSitesHandoff, buildHandoff, commitAll, makeCleanProject, projectCommit } from "./support/project.js";
 
 async function pathExists(filePath) {
@@ -125,4 +127,58 @@ test("ChatGPT Sites v2 decisions are preserved in project-owned handoff records"
   assert.match(receipt, /Repository and release boundary/);
   assert.match(receipt, /rollback-evidence/);
   assert.match(receipt, /Reopen this decision when/);
+});
+
+test("follow-up handoffs pin the reviewed design revision and surface drift", async (t) => {
+  const projectRoot = await makeCleanProject();
+  t.after(() => rm(projectRoot, { recursive: true, force: true }));
+  const designPath = path.join(projectRoot, "DESIGN.md");
+  const tokensPath = path.join(projectRoot, "design-tokens.css");
+  const manifestPath = path.join(projectRoot, "contextkraft-design.json");
+  const rules = "# Design system\n\nUse the approved palette.\n";
+  const tokens = ":root { --ds-color-action-primary: #17423a; }\n";
+  await writeFile(designPath, rules);
+  assert.equal((await inspectDesignSystem(projectRoot)).status, "unversioned");
+  await writeFile(tokensPath, tokens.replaceAll("\n", "\r\n"));
+  const files = { "DESIGN.md": sha256(rules), "design-tokens.css": sha256(tokens) };
+  const revision = sha256(JSON.stringify(files));
+  const manifest = { schema: "contextkraft-design-system/v1", revision, files };
+  await writeFile(manifestPath, JSON.stringify(manifest));
+  const handoff = await buildChatgptSitesHandoff({
+    project: {
+      name: "Example Project",
+      repository: "example/example-project",
+      expectedBranch: "main",
+      expectedCommit: commitAll(projectRoot),
+      localPath: ""
+    },
+    architecture: {
+      ...(await buildChatgptSitesHandoff()).architecture,
+      canonicalRepository: "example/example-project"
+    }
+  });
+  const plan = await createPlan({ projectPath: projectRoot, handoff });
+  assert.equal(plan.status, "ready");
+  assert.equal(plan.designSystem.revision, revision);
+  await applyApprovedPlan({ projectPath: projectRoot, handoff, approval: plan.previewId });
+  const projectRecord = JSON.parse(await readFile(path.join(projectRoot, ".kontextstack/project.json"), "utf8"));
+  assert.equal(projectRecord.handoff.designSystem.revision, revision);
+  const continuation = await readFile(path.join(projectRoot, "docs/kontextstack/CONTINUE_IN_CODEX.md"), "utf8");
+  assert.match(continuation, /Before UI work, read `contextkraft-design.json`, `DESIGN.md`, `design-tokens.css`/);
+  assert.ok(continuation.includes(revision));
+  assert.equal((await verifyProject(projectRoot)).valid, true);
+
+  const changedTokens = tokens.replace("#17423a", "#c83251");
+  await writeFile(tokensPath, changedTokens);
+  const drift = await createPlan({ projectPath: projectRoot, handoff });
+  assert.equal(drift.status, "blocked");
+  assert.ok(drift.conflicts.some(message => message.includes("design-tokens.css differs")));
+  const changedFiles = { ...files, "design-tokens.css": sha256(changedTokens) };
+  await writeFile(manifestPath, JSON.stringify({ ...manifest, files: changedFiles, revision: sha256(JSON.stringify(changedFiles)) }));
+  assert.equal((await inspectDesignSystem(projectRoot)).status, "verified");
+  assert.equal((await verifyProject(projectRoot)).valid, false);
+
+  await rm(tokensPath);
+  await symlink(designPath, tokensPath);
+  assert.equal((await inspectDesignSystem(projectRoot)).status, "invalid");
 });

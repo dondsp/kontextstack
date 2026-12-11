@@ -37,6 +37,7 @@ function baselineConflicts(handoff, snapshot) {
     conflicts.push("Target commit does not match the Handoff Pack baseline.");
   }
   if (snapshot.git.dirty) conflicts.push("Target Git working tree is dirty; commit or otherwise resolve it before apply.");
+  if (snapshot.designSystem.status === "invalid") conflicts.push(`${snapshot.designSystem.reason} Restore the verified design export or review the updated design before previewing again.`);
   return conflicts;
 }
 
@@ -53,7 +54,8 @@ export async function createPlan({ projectPath, handoff }) {
       repository: snapshot.git.remoteRepository,
       branch: snapshot.git.branch,
       commit: snapshot.git.commit,
-      dirty: snapshot.git.dirty
+      dirty: snapshot.git.dirty,
+      designSystem: snapshot.designSystem
     },
     core: {
       version: metadata.version,
@@ -93,6 +95,7 @@ export async function createPlan({ projectPath, handoff }) {
       contentHash: handoff.contentHash
     },
     module: metadata.module,
+    designSystem: snapshot.designSystem,
     actions,
     renderedIntegrity: renderedIntegrity(rendered),
     conflicts,

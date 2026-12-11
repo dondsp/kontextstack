@@ -19,6 +19,10 @@ update step only when the core or a compatible module changes.
 | 9 | Actual project repository | Continue in Codex | A new task starts in the project folder with the reviewed handoff context and repository as source of truth. |
 | 10 | KontextStack CLI or source clone | [Update core or modules](MODULE_LIFECYCLE.md) | Incoming changes are inspected, previewed and verified while canonical source traceability is preserved. |
 
+When the target project is ready for production, use the [release acceptance
+record](RELEASE_ACCEPTANCE.md) to link the approved design revision to hosted
+verification, capability evidence and recovery.
+
 The public sequence is also available at
 <https://contextkraft.com/guide>. Project-memory steps require the signed-in
 application at <https://app.contextkraft.com/guide/handoff>.
