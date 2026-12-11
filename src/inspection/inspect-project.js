@@ -3,6 +3,7 @@ import { access, readFile } from "node:fs/promises";
 import { constants as fsConstants } from "node:fs";
 import { parseGitHubRepository, runGit } from "../core/git.js";
 import { resolveProjectRoot } from "../core/paths.js";
+import { inspectDesignSystem } from "./design-system.js";
 
 async function exists(filePath) {
   try {
@@ -61,6 +62,7 @@ export async function inspectProject(inputPath) {
     },
     projectType,
     package: await readPackageSummary(root),
+    designSystem: await inspectDesignSystem(root),
     markers
   };
 }
@@ -71,6 +73,7 @@ export function publicInspection(snapshot) {
     git: snapshot.git,
     projectType: snapshot.projectType,
     package: snapshot.package,
+    designSystem: snapshot.designSystem,
     markers: snapshot.markers
   };
 }

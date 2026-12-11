@@ -36,6 +36,10 @@ function relatedRepositoryList(values) {
 
 export function renderHandoffCore({ handoff, snapshot, metadata, previewId }) {
   const architecture = architectureFor(handoff);
+  const design = snapshot.designSystem;
+  const versionedDesign = design?.status === "verified";
+  const existingDesign = versionedDesign || design?.status === "unversioned";
+  const designFiles = existingDesign ? design.paths.map(file => `\`${file}\``).join(", ") : "";
   const baseline = {
     repository: snapshot.git.remoteRepository,
     branch: snapshot.git.branch,
@@ -62,6 +66,7 @@ export function renderHandoffCore({ handoff, snapshot, metadata, previewId }) {
       schema: handoff.schema,
       schemaVersion: handoff.schemaVersion,
       sourceTrack: handoff.classification.sourceTrack,
+      ...(versionedDesign ? { designSystem: { revision: design.revision, paths: design.paths } } : {}),
       architecture: {
         decisionStatus: architecture.decisionStatus,
         repositoryStrategy: architecture.repositoryStrategy,
@@ -142,7 +147,7 @@ ${bulletList(architecture.temporaryBridges)}
 Reopen this decision when:
 ${bulletList(architecture.reopenTriggers)}
 
-## Applied boundary
+${versionedDesign ? `## Design system\n\n- Repository revision: ${design.revision}\n- Verified project files: ${designFiles}\n\n` : ""}## Applied boundary
 
 Only project context, continuation, lock, receipt, and source-notice records
 were proposed. No application source, dependency, Git state, deployment, DNS,
@@ -173,7 +178,8 @@ instructions and the KontextStack records before proposing changes.
 > \`docs/kontextstack/HANDOFF_RECEIPT.md\`. Treat repository evidence as observed
 > implementation and the handoff goal as approved direction; keep conflicts and
 > unknowns visible. Confirm that **${architecture.canonicalRepository}** remains
-> the active implementation and release target. Reopen the repository decision
+> the active implementation and release target.
+${existingDesign ? `> Before UI work, read ${designFiles}. ${versionedDesign ? `Use design revision \`${design.revision}\` recorded in the handoff receipt. Confirm it still matches the files before changing the interface. ` : ""}Reuse the shared tokens and components, check affected states on mobile and desktop, and get explicit approval for design-system changes.\n` : ""}> Reopen the repository decision
 > if the requested scope crosses any recorded trigger below. Do not print secret
 > values, deploy, change DNS, migrate data,
 > create accounts, commit, or push unless I explicitly request that separate
