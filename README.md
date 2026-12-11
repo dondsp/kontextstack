@@ -6,24 +6,53 @@
 
 <h1 align="center">KontextStack</h1>
 
-KontextStack is a local-first, modular handoff toolkit that connects structured
-project context from [ContextKraft](https://contextkraft.com) to safe, continued
-work in Codex or another local coding agent.
+KontextStack is an open-source toolkit for building and deploying web apps on
+hosting you control. Approve your product's design in
+[ContextKraft](https://contextkraft.com), build with your preferred coding agent,
+and use KontextStack's local handoff checks and implementation kits to carry
+the project through release and later updates.
 
-This repository is a clean-room successor to the private experimental
-`dondsp/contextstack` repository. It intentionally starts with a small handoff
-core instead of publishing every mature internal module at once.
+Keep the source code and design files in your own repository. Your app can run
+on your own domain and hosting after deployment without a hosted KontextStack
+service or a builder subscription. You can change coding agents or hosting
+providers as the project grows.
 
 > Status: `0.6.0-alpha.2` is published on npm's `next` channel with implementation
 > kits for all eight modules. The matching ContextKraft capability guides are live.
 > Stable npm `latest` remains `0.5.1`. See the
 > [release evidence](docs/releases/0.6.0-alpha.2.md) for exact identities and checks.
-> KontextStack does not perform production, provider, database, deployment, Git,
-> or account changes.
+> You and your coding agent review and carry out changes to GitHub and hosting
+> services. The KontextStack CLI runs locally in the project workspace.
 
 Start with the pinned [KontextStack sequence](docs/guide/START_HERE.md). It
 lists the complete order from installation and mandatory Current-State capture
 through local validation, Codex continuation and later safe updates.
+
+## From an approved design to a running web app
+
+1. **Choose the creative direction in ContextKraft.** Approve a palette and
+   visual direction for your product so the first build follows your brand.
+   Export the build package and keep `DESIGN.md`, `design-tokens.css`, and
+   `contextkraft-design.json` together at the root of your project repository.
+2. **Build and update with your coding agent.** Ask the agent to read the design
+   files and use the shared tokens for the first build and later UI changes.
+   The current KontextStack source checks the exported files during handoff,
+   records the approved design revision, and reports mismatches on verification.
+   See the [design system handoff contract](docs/architecture/HANDOFF_CONTRACT.md#contextkraft-design-system).
+3. **Set up hosting and services.** Use the implementation kits and the
+   [ContextKraft capability guides](https://contextkraft.com/guide) for the parts
+   your app needs:
+
+   | Capability | What it helps you set up |
+   | --- | --- |
+   | [Custom domain and hosting](https://contextkraft.com/guide/capability/domain-cpanel) | Serve a static site or a web app on your own domain or subdomain with HTTPS on cPanel. |
+   | [Node.js backend](https://contextkraft.com/guide/capability/node-cpanel) | Run an API and server-side logic on compatible hosting. |
+   | [MySQL database](https://contextkraft.com/guide/capability/mysql-storage) | Configure persistent storage and plan migrations, backups, and recovery. |
+   | [Signup and sign-in](https://contextkraft.com/guide/capability/auth-local) | Add account registration and email-and-password sign-in, with optional [Google sign-in](https://contextkraft.com/guide/capability/auth-google). |
+   | [Outgoing email](https://contextkraft.com/guide/capability/outgoing-email) | Follow the companion guide for verification emails, password resets, and notifications. |
+   | [Admin and maintenance](https://contextkraft.com/guide/capability/admin-panel) | Follow the companion guide to plan a protected admin dashboard and maintenance access. |
+   | [GitHub Actions](https://contextkraft.com/guide/capability/github-cpanel-deploy) | Configure a workflow to test, build, and deploy approved changes to your host. |
+   | [Release checks and recovery](https://contextkraft.com/guide/capability/production-operations) | Check what went live, document acceptance, and prepare a rollback. |
 
 Before cloning, [star the canonical repository](https://github.com/dondsp/kontextstack)
 to support its public visibility and choose **Watch → Custom → Releases** to
