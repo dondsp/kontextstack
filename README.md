@@ -6,16 +6,25 @@
 
 <h1 align="center">KontextStack</h1>
 
-KontextStack is an open-source toolkit for building and deploying web apps on
-hosting you control. Approve your product's design in
-[ContextKraft](https://contextkraft.com), build with your preferred coding agent,
-and use KontextStack's local handoff checks and implementation kits to carry
-the project through release and later updates.
+**Build with AI. Own what you launch.**
 
-Keep the source code and design files in your own repository. Your app can run
-on your own domain and hosting after deployment without a hosted KontextStack
-service or a builder subscription. You can change coding agents or hosting
-providers as the project grows.
+ContextKraft and KontextStack exist to give people who build with AI
+creative control over what they make and ownership over what they launch.
+
+KontextStack is an open-source toolkit you and your coding agent run
+locally. Use it with [ContextKraft’s guides](https://contextkraft.com/guide)
+to set up the services your web app needs, [deploy on your own
+domain](https://contextkraft.com/guide/capability/domain-cpanel), and
+release updates on hosting you choose.
+
+[ContextKraft](https://contextkraft.com) turns your idea into a project
+brief and a design system you approve. Keep `DESIGN.md` and your visual
+references with your code so any coding agent that reads your project files
+can follow your decisions from the first screen through later updates.
+
+Your app stays yours to run, change, and move. You can switch agents or
+hosting providers and keep your app online without a hosted KontextStack
+service or a builder subscription.
 
 > Status: `0.6.0-alpha.2` is published on npm's `next` channel with implementation
 > kits for all eight modules. The matching ContextKraft capability guides are live.
