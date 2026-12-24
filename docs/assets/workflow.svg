@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" width="960" height="306" role="img" aria-labelledby="name detail">
+  <title id="name">KontextStack with ContextKraft</title>
+  <desc id="detail">Choose your design in ContextKraft, review changes locally with KontextStack and publish to your own domain with your coding agent.</desc>
+  <rect width="960" height="306" rx="20" fill="#14352c"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g transform="translate(42 35)">
+      <path d="M0 26 26 13 52 26 26 39Z" fill="#ffb489"/>
+      <path d="M0 39 26 52 52 39" stroke="#f8efdf" fill="none" stroke-width="5"/>
+      <path d="M0 13 26 0 52 13 26 26Z" fill="#ed6a33" stroke="#14352c" stroke-width="3"/>
+    </g>
+    <text x="112" y="77" font-family="Georgia, serif" font-size="49" font-weight="bold" letter-spacing="-2" fill="#f8efdf">Kontext<tspan fill="#ffad7c">Stack</tspan></text>
+    <text x="915" y="69" fill="#d2dfd5" text-anchor="end" font-size="21">with ContextKraft</text>
+    <path d="M44 120H916" stroke="#507569"/>
+    <path d="M298 173h40m-9-9 9 9-9 9m259-9h40m-9-9 9 9-9 9" stroke="#ffad7c" fill="none" stroke-width="3"/>
+    <g font-size="16" letter-spacing="2" font-weight="bold" fill="#ffad7c">
+      <text x="44" y="179">01 · DESIGN</text><text x="366" y="179">02 · PREVIEW</text><text x="664" y="179">03 · LAUNCH</text>
+    </g>
+    <g fill="#f8efdf" font-size="25" font-weight="bold">
+      <text x="44" y="222">Your design system</text><text x="366" y="222">Your repository</text><text x="664" y="222">Your domain</text>
+    </g>
+    <g font-size="19" fill="#cfdfd8">
+      <text x="44" y="254">Brief + DESIGN.md</text><text x="366" y="254">Check local changes</text><text x="664" y="254">cPanel + HTTPS</text>
+    </g>
+  </g>
+</svg>

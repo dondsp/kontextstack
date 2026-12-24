@@ -1,37 +1,48 @@
-<p align="center">
-  <a href="https://contextkraft.com">
-    <img src="docs/assets/contextkraft-wordmark-solid.png" alt="ContextKraft" width="640">
-  </a>
-</p>
+![KontextStack with ContextKraft. From your design system to your repository and your own domain.](docs/assets/workflow.svg)
 
-<h1 align="center">KontextStack</h1>
+# KontextStack
+
+[![Stable npm version](https://img.shields.io/npm/v/kontextstack?label=npm)](https://www.npmjs.com/package/kontextstack)
+[![Monthly npm downloads](https://img.shields.io/npm/dm/kontextstack)](https://www.npmjs.com/package/kontextstack)
+[![CI](https://github.com/dondsp/kontextstack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dondsp/kontextstack/actions/workflows/ci.yml)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-17614b)](https://github.com/dondsp/kontextstack/blob/main/LICENSE)
 
 **Build with AI. Own what you launch.**
 
+KontextStack is an open-source command-line tool for planning how to deploy
+a web app on your own domain. Use it locally with your coding agent to check
+your project, preview changes and plan cPanel hosting, a Node.js backend,
+MySQL, sign-in and GitHub Actions.
+
 ContextKraft and KontextStack exist to give people who build with AI
 creative control over what they make and ownership over what they launch.
+[ContextKraft](https://contextkraft.com) turns your choices into a brief
+and a design system. Keep [DESIGN.md](https://contextkraft.com/samples/design-system/DESIGN.md)
+with your code so your agent can follow it from the first screen through
+later updates. You can switch agents or hosting providers as your app grows.
 
-KontextStack is an open-source toolkit you and your coding agent run
-locally. Use it with [ContextKraft’s guides](https://contextkraft.com/guide)
-to set up the services your web app needs, [deploy on your own
-domain](https://contextkraft.com/guide/capability/domain-cpanel), and
-release updates on hosting you choose.
+[Watch the 60-second demo](docs/guide/DEMO.md) ·
+[Connect your domain](https://contextkraft.com/guide/capability/domain-cpanel) ·
+[Explore the guides](https://contextkraft.com/guide)
 
-[ContextKraft](https://contextkraft.com) turns your idea into a project
-brief and a design system you approve. Keep `DESIGN.md` and your visual
-references with your code so any coding agent that reads your project files
-can follow your decisions from the first screen through later updates.
+## Try it in a minute
 
-Your app stays yours to run, change, and move. You can switch agents or
-hosting providers and keep your app online without a hosted KontextStack
-service or a builder subscription.
+With Node.js 20 or newer, run the stable CLI without a global install.
 
-> Status: `0.6.0-alpha.2` is published on npm's `next` channel with implementation
-> kits for all eight modules. The matching ContextKraft capability guides are live.
-> Stable npm `latest` remains `0.5.1`. See the
-> [release evidence](docs/releases/0.6.0-alpha.2.md) for exact identities and checks.
-> You and your coding agent review and carry out changes to GitHub and hosting
-> services. The KontextStack CLI runs locally in the project workspace.
+```sh
+npx --yes kontextstack@latest doctor
+npx --yes kontextstack@latest modules available
+```
+
+Look for `"healthy": true` and the list of bundled modules. These checks
+leave your project files untouched. You can also try a
+[ChatGPT Sites handoff](examples/chatgpt-sites-handoff/README.md)
+or use the [prompt for Codex or Claude Code](docs/guide/DEMO.md#give-your-agent-a-task).
+
+**Choose the right version.** Stable npm `latest` helps you plan a release.
+The [preview release](https://github.com/dondsp/kontextstack/blob/main/docs/releases/0.6.0-alpha.2.md)
+adds implementation kits. You and your agent review the plan and perform
+any changes to GitHub, hosting or databases. The CLI runs on your computer.
 
 Start with the pinned [KontextStack sequence](docs/guide/START_HERE.md). It
 lists the complete order from installation and mandatory Current-State capture
@@ -62,11 +73,6 @@ through local validation, Codex continuation and later safe updates.
    | [Admin and maintenance](https://contextkraft.com/guide/capability/admin-panel) | Follow the companion guide to plan a protected admin dashboard and maintenance access. |
    | [GitHub Actions](https://contextkraft.com/guide/capability/github-cpanel-deploy) | Configure a workflow to test, build, and deploy approved changes to your host. |
    | [Release checks and recovery](https://contextkraft.com/guide/capability/production-operations) | Check what went live, document acceptance, and prepare a rollback. |
-
-Before cloning, [star the canonical repository](https://github.com/dondsp/kontextstack)
-to support its public visibility and choose **Watch → Custom → Releases** to
-receive GitHub release notifications. A star alone does not guarantee update
-notifications.
 
 ## Updates and releases
 
@@ -153,7 +159,7 @@ kontextstack install contract --mode simple
 Run an exact version without keeping a global installation:
 
 ```bash
-npx kontextstack@0.5.1 doctor
+npx kontextstack@latest doctor
 ```
 
 No hosted KontextStack or npm account is required. KontextStack uses Node.js 20 or newer
