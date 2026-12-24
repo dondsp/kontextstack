@@ -1,32 +1,52 @@
-<p align="center">
-  <a href="https://contextkraft.com">
-    <img src="docs/assets/contextkraft-wordmark-solid.png" alt="ContextKraft" width="640">
-  </a>
-</p>
+![KontextStack with ContextKraft. From your design system to your repository and your own domain.](https://raw.githubusercontent.com/dondsp/kontextstack/main/docs/assets/workflow.svg)
 
-<h1 align="center">KontextStack</h1>
+# KontextStack
 
-KontextStack is a local-first, modular handoff toolkit that connects structured
-project context from [ContextKraft](https://contextkraft.com) to safe, continued
-work in Codex or another local coding agent.
+[![Stable npm version](https://img.shields.io/npm/v/kontextstack?label=npm)](https://www.npmjs.com/package/kontextstack)
+[![Monthly npm downloads](https://img.shields.io/npm/dm/kontextstack)](https://www.npmjs.com/package/kontextstack)
+[![CI](https://github.com/dondsp/kontextstack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dondsp/kontextstack/actions/workflows/ci.yml)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-17614b)](https://github.com/dondsp/kontextstack/blob/main/LICENSE)
 
-This repository is a clean-room successor to the private experimental
-`dondsp/contextstack` repository. It intentionally starts with a small handoff
-core instead of publishing every mature internal module at once.
+**Build with AI. Own what you launch.**
 
-> Status: `0.5.1` stable local planning foundation. It generates reviewable
-> hosting, runtime, storage, identity, deployment, and operations records; it
-> does not perform production, provider, database, deployment, Git, or account
-> changes.
+KontextStack is an open-source command-line tool for planning how to deploy
+a web app on your own domain. Use it locally with your coding agent to check
+your project, preview changes and plan cPanel hosting, a Node.js backend,
+MySQL, sign-in and GitHub Actions.
 
-Start with the pinned [KontextStack sequence](docs/guide/START_HERE.md). It
+ContextKraft and KontextStack exist to give people who build with AI
+creative control over what they make and ownership over what they launch.
+[ContextKraft](https://contextkraft.com) turns your choices into a brief
+and a design system. Keep [DESIGN.md](https://contextkraft.com/samples/design-system/DESIGN.md)
+with your code so your agent can follow it from the first screen through
+later updates. You can switch agents or hosting providers as your app grows.
+
+[Watch the 60-second demo](https://github.com/dondsp/kontextstack/blob/main/docs/guide/DEMO.md) ·
+[Connect your domain](https://contextkraft.com/guide/capability/domain-cpanel) ·
+[Explore the guides](https://contextkraft.com/guide)
+
+## Try it in a minute
+
+With Node.js 20 or newer, run the stable CLI without a global install.
+
+```sh
+npx --yes kontextstack@latest doctor
+npx --yes kontextstack@latest modules available
+```
+
+Look for `"healthy": true` and the list of bundled modules. These checks
+leave your project files untouched. You can also try a
+[ChatGPT Sites handoff](https://github.com/dondsp/kontextstack/blob/main/examples/chatgpt-sites-handoff/README.md)
+or use the [prompt for Codex or Claude Code](https://github.com/dondsp/kontextstack/blob/main/docs/guide/DEMO.md#give-your-agent-a-task).
+
+**Choose the right version.** Stable npm `latest` helps you plan a release.
+The [preview release](https://github.com/dondsp/kontextstack/blob/main/docs/releases/0.6.0-alpha.2.md)
+adds implementation kits. You and your agent review the plan and perform
+any changes to GitHub, hosting or databases. The CLI runs on your computer.
+
+Start with the pinned [KontextStack sequence](https://github.com/dondsp/kontextstack/blob/main/docs/guide/START_HERE.md). It
 lists the complete order from installation and mandatory Current-State capture
 through local validation, Codex continuation and later safe updates.
-
-Before cloning, [star the canonical repository](https://github.com/dondsp/kontextstack)
-to support its public visibility and choose **Watch → Custom → Releases** to
-receive GitHub release notifications. A star alone does not guarantee update
-notifications.
 
 ## Updates and releases
 
@@ -102,7 +122,7 @@ kontextstack install contract --mode simple
 Run an exact version without keeping a global installation:
 
 ```bash
-npx kontextstack@0.5.1 doctor
+npx kontextstack@latest doctor
 ```
 
 No hosted KontextStack or npm account is required. KontextStack uses Node.js 20 or newer
@@ -112,14 +132,14 @@ Use `--mode simple` for a small or early-stage project. Use `--mode mature` for
 an established project with architecture, environment, deployment, data,
 authentication or operational context that needs deeper readiness checks. Both
 modes install the same handoff core and remain local-first. See
-[the installation guide](docs/guide/INSTALLATION.md).
+[the installation guide](https://github.com/dondsp/kontextstack/blob/main/docs/guide/INSTALLATION.md).
 
 ## First handoff
 
 Start with a local project clone and a reviewed Handoff Pack created from the
 mandatory Current-State ContextPack. An original ContextKraft Starter
 ContextPack is useful historical intent, but it never replaces current
-repository extraction. See the [first handoff guide](docs/guide/FIRST_HANDOFF.md).
+repository extraction. See the [first handoff guide](https://github.com/dondsp/kontextstack/blob/main/docs/guide/FIRST_HANDOFF.md).
 
 For projects begun in ChatGPT Sites, AI Studio or another builder, decide the
 canonical implementation repository and release unit before creating or
@@ -200,7 +220,7 @@ module follows inspect → preview → approval → apply → verify.
 KontextStack can import reviewed portable modules from the local filesystem. It
 does not contact a remote registry. Portable modules cannot use the network or
 execute commands and may write only within their own project-owned documentation
-and metadata namespaces. See the [module lifecycle guide](docs/guide/MODULE_LIFECYCLE.md).
+and metadata namespaces. See the [module lifecycle guide](https://github.com/dondsp/kontextstack/blob/main/docs/guide/MODULE_LIFECYCLE.md).
 
 ## Source and ownership
 
@@ -214,6 +234,6 @@ remain traceable when `upstream` points to the canonical repository. The
 read-only installation verifier detects both layouts and suggests a reviewed
 `git remote` command when canonical trace is missing; it never edits remotes.
 
-See [NOTICE](NOTICE), [LICENSE](LICENSE), [SECURITY.md](SECURITY.md), and
-[CONTRIBUTING.md](CONTRIBUTING.md). Machine-readable ownership and provenance
-are recorded in [kontextstack.source.json](kontextstack.source.json).
+See [NOTICE](https://github.com/dondsp/kontextstack/blob/main/NOTICE), [LICENSE](https://github.com/dondsp/kontextstack/blob/main/LICENSE), [SECURITY.md](https://github.com/dondsp/kontextstack/blob/main/SECURITY.md), and
+[CONTRIBUTING.md](https://github.com/dondsp/kontextstack/blob/main/CONTRIBUTING.md). Machine-readable ownership and provenance
+are recorded in [kontextstack.source.json](https://github.com/dondsp/kontextstack/blob/main/kontextstack.source.json).

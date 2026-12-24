@@ -1,7 +1,7 @@
 {
   "name": "kontextstack",
-  "version": "0.5.1",
-  "description": "Local-first, modular handoff toolkit connecting ContextKraft project context to safe Codex continuation.",
+  "version": "0.5.2",
+  "description": "Open-source CLI for planning web app deployment on your own domain with AI coding agents, cPanel, Node.js, MySQL, authentication and GitHub Actions.",
   "license": "Apache-2.0",
   "private": false,
   "publishConfig": {
@@ -29,11 +29,26 @@
   },
   "author": "Samuel Adeleke (https://github.com/dondsp)",
   "keywords": [
+    "kontextstack",
     "contextkraft",
+    "cpanel",
+    "deployment",
+    "self-hosting",
+    "custom-domain",
+    "github-actions",
+    "ci-cd",
+    "nodejs",
+    "mysql",
+    "authentication",
+    "ai-coding-agents",
     "codex",
-    "handoff",
+    "claude-code",
+    "chatgpt-sites",
+    "design-system",
+    "design-md",
     "local-first",
-    "scaffold"
+    "handoff",
+    "cli"
   ],
   "files": [
     "bin/",
