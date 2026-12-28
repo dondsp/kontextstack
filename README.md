@@ -21,9 +21,9 @@ and a design system. Keep [DESIGN.md](https://contextkraft.com/samples/design-sy
 with your code so your agent can follow it from the first screen through
 later updates. You can switch agents or hosting providers as your app grows.
 
+[KontextStack homepage](https://contextkraft.com/kontextstack) ·
 [Watch the 60-second demo](https://github.com/dondsp/kontextstack/blob/main/docs/guide/DEMO.md) ·
-[Connect your domain](https://contextkraft.com/guide/capability/domain-cpanel) ·
-[Explore the guides](https://contextkraft.com/guide)
+[Connect your domain](https://contextkraft.com/guide/capability/domain-cpanel)
 
 ## Try it in a minute
 
