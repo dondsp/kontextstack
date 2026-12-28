@@ -21,9 +21,9 @@ and a design system. Keep [DESIGN.md](https://contextkraft.com/samples/design-sy
 with your code so your agent can follow it from the first screen through
 later updates. You can switch agents or hosting providers as your app grows.
 
+[KontextStack homepage](https://contextkraft.com/kontextstack) ·
 [Watch the 60-second demo](docs/guide/DEMO.md) ·
-[Connect your domain](https://contextkraft.com/guide/capability/domain-cpanel) ·
-[Explore the guides](https://contextkraft.com/guide)
+[Connect your domain](https://contextkraft.com/guide/capability/domain-cpanel)
 
 ## Try it in a minute
 
@@ -60,7 +60,7 @@ through local validation, Codex continuation and later safe updates.
    records the approved design revision, and reports mismatches on verification.
    See the [design system handoff contract](docs/architecture/HANDOFF_CONTRACT.md#contextkraft-design-system).
 3. **Set up hosting and services.** Use the implementation kits and the
-   [ContextKraft capability guides](https://contextkraft.com/guide) for the parts
+   [KontextStack deployment guides](https://contextkraft.com/kontextstack#deployment-guides) for the parts
    your app needs:
 
    | Capability | What it helps you set up |
