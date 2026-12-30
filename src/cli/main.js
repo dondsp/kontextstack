@@ -1,3 +1,4 @@
+import { buildReport, makeId } from "../verification/impact.js";
 import { access } from "node:fs/promises";
 import { constants as fsConstants } from "node:fs";
 import path from "node:path";
@@ -35,6 +36,9 @@ const HELP = `KontextStack — local-first ContextKraft handoff toolkit
 Usage:
   kontextstack about
   kontextstack doctor
+  kontextstack impact id
+  kontextstack impact export --project <directory> --installation <id-file>
+  kontextstack deployment verify --project <directory> --evidence <file> [--installation <id-file>]
   kontextstack install contract --mode <simple|mature>
   kontextstack install verify --mode <simple|mature>
   kontextstack validate --handoff <file>
@@ -121,6 +125,27 @@ export async function main(argv = process.argv.slice(2)) {
 
   if (!command || command === "help" || command === "--help") {
     process.stdout.write(HELP);
+    return;
+  }
+
+  if (command === "impact" && subcommand === "id") {
+    process.stdout.write(makeId() + "\n");
+    return;
+  }
+
+  if ((command === "impact" && subcommand === "export") ||
+      (command === "deployment" && subcommand === "verify")) {
+    if (command === "impact" && flags.evidence) throw new Error("Use deployment verify to check evidence.");
+    const report = await buildReport({
+      project: requireFlag(flags, "project"),
+      installation: command === "impact" ? requireFlag(flags, "installation") : flags.installation,
+      evidence: command === "deployment" ? requireFlag(flags, "evidence") : undefined
+    });
+    output(report);
+    if (report.release?.outcome === "failed") {
+      process.stderr.write("Production evidence failed acceptance. Nothing was sent.\n");
+      process.exitCode = 1;
+    }
     return;
   }
 

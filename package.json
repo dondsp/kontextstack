@@ -1,6 +1,6 @@
 {
   "name": "kontextstack",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Open-source CLI for planning web app deployment on your own domain with AI coding agents, cPanel, Node.js, MySQL, authentication and GitHub Actions.",
   "license": "Apache-2.0",
   "private": false,

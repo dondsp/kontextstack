@@ -25,6 +25,14 @@ later updates. You can switch agents or hosting providers as your app grows.
 [Watch the 60-second demo](https://github.com/dondsp/kontextstack/blob/main/docs/guide/DEMO.md) ·
 [Connect your domain](https://contextkraft.com/guide/capability/domain-cpanel)
 
+## Optional project and launch reports
+
+Use `kontextstack deployment verify` to check your own production evidence offline.
+Use `kontextstack impact export` to prepare a private project report.
+[Read the instructions](https://github.com/dondsp/kontextstack/blob/main/docs/guide/IMPACT.md)
+before choosing whether to [share a report](https://app.contextkraft.com/kontextstack/report).
+The CLI sends nothing.
+
 ## Try it in a minute
 
 With Node.js 20 or newer, run the stable CLI without a global install.
