@@ -69,3 +69,7 @@ changes, record earlier evidence against the earlier target.
 
 Record the final owner decision, unresolved items and observation window. Keep
 the release record with the canonical project and link it from later handoffs.
+
+## Optional release checks
+
+[Check production evidence offline and choose whether to share a report](IMPACT.md).

@@ -276,3 +276,7 @@ read-only installation verifier detects both layouts and suggests a reviewed
 See [NOTICE](NOTICE), [LICENSE](LICENSE), [SECURITY.md](SECURITY.md), and
 [CONTRIBUTING.md](CONTRIBUTING.md). Machine-readable ownership and provenance
 are recorded in [kontextstack.source.json](kontextstack.source.json).
+
+## Measuring launches
+
+[Check release evidence locally](docs/guide/IMPACT.md) and optionally share a minimal report. The CLI sends nothing. These commands require the source checkout until released on npm.
