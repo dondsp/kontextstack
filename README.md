@@ -31,7 +31,11 @@ Use `kontextstack deployment verify` to check your own production evidence offli
 Use `kontextstack impact export` to prepare a private project report.
 [Read the instructions](https://github.com/dondsp/kontextstack/blob/main/docs/guide/IMPACT.md)
 before choosing whether to [share a report](https://app.contextkraft.com/kontextstack/report).
-The CLI sends nothing.
+Automatic reporting is off by default. Use `kontextstack reporting status --project .`
+to check your choice. You can opt in per project to share successful checks and
+accepted releases with or without a linked account. Set `KONTEXTSTACK_OFFLINE=1`
+to pause reporting or use `kontextstack reporting disable --project .` to stop
+and discard pending reports.
 
 ## Try it in a minute
 
