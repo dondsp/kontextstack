@@ -1,3 +1,4 @@
+import { reportingCommand, reportVerified } from "../verification/reporting.js";
 import { buildReport, makeId } from "../verification/impact.js";
 import { access } from "node:fs/promises";
 import { constants as fsConstants } from "node:fs";
@@ -36,6 +37,8 @@ const HELP = `KontextStack — local-first ContextKraft handoff toolkit
 Usage:
   kontextstack about
   kontextstack doctor
+  kontextstack reporting enable --project <directory> --consent <unlinked|linked>
+  kontextstack reporting <status|disable|flush|withdraw> --project <directory>
   kontextstack impact id
   kontextstack impact export --project <directory> --installation <id-file>
   kontextstack deployment verify --project <directory> --evidence <file> [--installation <id-file>]
@@ -55,6 +58,11 @@ Usage:
   kontextstack modules apply --project <directory> --module <name> --approve <preview-id> [--version <version>] [--cache <directory>]
   kontextstack modules verify --project <directory>
   kontextstack update guide --mode <simple|mature>
+
+Automatic reporting is off by default. Opting in shares random IDs, UTC day,
+supported modules and accepted release IDs/outcomes with ContextKraft when you
+verify. Linked mode requires a private key from https://app.contextkraft.com/kontextstack/report.
+Retries stay local for up to seven days. KONTEXTSTACK_OFFLINE=1 pauses reporting.
 
 Preview is read-only. Apply writes only the exact project-owned handoff files
 listed in the approved preview. KontextStack does not commit, push, or deploy.
@@ -120,11 +128,23 @@ async function doctor() {
 }
 
 export async function main(argv = process.argv.slice(2)) {
-  const { positionals, flags } = parseArgs(argv);
+  const { positionals, flags } = parseArgs(argv[0] === "--help" ? ["help"] : argv);
   const [command, subcommand] = positionals;
 
   if (!command || command === "help" || command === "--help") {
     process.stdout.write(HELP);
+    return;
+  }
+
+  if (command === "reporting") {
+    if (positionals.length !== 2 || Object.keys(flags).some(key =>
+      key !== "project" && !(subcommand === "enable" && key === "consent"))) {
+      throw new Error("See reporting commands in kontextstack help. Never pass keys as arguments.");
+    }
+    if (subcommand === "enable") {
+      process.stderr.write("Opt-in shares random project and installation IDs, UTC day, known modules and accepted release IDs/outcomes with ContextKraft after verification. Use reporting disable to stop and clear retries.\n");
+    }
+    output(await reportingCommand(subcommand, requireFlag(flags, "project"), flags.consent));
     return;
   }
 
@@ -142,6 +162,10 @@ export async function main(argv = process.argv.slice(2)) {
       evidence: command === "deployment" ? requireFlag(flags, "evidence") : undefined
     });
     output(report);
+    // Supplying an installation file explicitly selects the manual export path.
+    if (report.release?.outcome === "accepted" && !flags.installation) {
+      await reportVerified(flags.project, report.release);
+    }
     if (report.release?.outcome === "failed") {
       process.stderr.write("Production evidence failed acceptance. Nothing was sent.\n");
       process.exitCode = 1;
@@ -203,6 +227,7 @@ export async function main(argv = process.argv.slice(2)) {
   if (command === "verify") {
     const result = await verifyProject(requireFlag(flags, "project"));
     output(result);
+    if (result.valid) await reportVerified(flags.project);
     if (!result.valid) process.exitCode = 1;
     return;
   }

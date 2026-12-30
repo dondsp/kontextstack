@@ -6,7 +6,7 @@ import { verifyProject } from "./verify-project.js";
 
 const known = new Set(["domain-cpanel", "static-site-cpanel", "node-cpanel", "mysql-storage",
   "auth-local", "auth-google", "github-cpanel-deploy", "production-operations"]);
-const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+export const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const revision = /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/;
 
 export function makeId() {
@@ -40,14 +40,23 @@ function checkRelease(evidence, modules) {
 }
 
 // Emit only a fixed allowlist. No local paths, origin, private modules or commit IDs.
-export async function buildReport({ project, installation, evidence }) {
+export function publicModules(names) {
+  return [...new Set(names.filter(name => known.has(name)))].sort();
+}
+
+export async function verifiedModules(project) {
   const root = await resolveProjectRoot(project);
   const { value: lock } = await loadModuleLock(root);
   if (!lock.modules.some(m => m.name === "handoff-core") ||
       !(await verifyProject(root)).valid || !(await verifyLockedModules(root, lock)).valid) {
     throw new Error("Project or module verification failed. Fix the handoff before reporting.");
   }
-  const modules = [...new Set(lock.modules.map(m => m.name).filter(name => known.has(name)))].sort();
+  return publicModules(lock.modules.map(m => m.name));
+}
+
+export async function buildReport({ project, installation, evidence }) {
+  const root = await resolveProjectRoot(project);
+  const modules = await verifiedModules(root);
   let report = {};
   if (installation || !evidence) {
     const projectId = await smallFile(await safeTargetPath(root, ".kontextstack/impact-id"));

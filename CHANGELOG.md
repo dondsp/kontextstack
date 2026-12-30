@@ -3,6 +3,12 @@
 All notable changes are recorded here. KontextStack core and modules use
 independent semantic versions.
 
+## 0.5.4 — Unreleased
+
+- Add optional per-project reporting for verified use and accepted production
+  releases. Support unlinked and account-linked reports, offline retries,
+  local opt-out and withdrawal. Reporting starts off.
+
 ## 0.5.1 — 2026-09-05
 
 - Rename the machine-readable installation contract so it reflects the
