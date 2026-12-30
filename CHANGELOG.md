@@ -3,6 +3,12 @@
 All notable changes are recorded here. KontextStack core and modules use
 independent semantic versions.
 
+## Unreleased
+
+- Add optional per-project reporting for verified use and accepted production
+  releases. Support unlinked and account-linked reports, offline retries,
+  local opt-out and withdrawal. Reporting starts off.
+
 ## 0.6.0-alpha.2 — 2026-09-05
 
 Published evaluation prerelease on npm `next`; stable `latest` remains 0.5.1.

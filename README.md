@@ -279,4 +279,8 @@ are recorded in [kontextstack.source.json](kontextstack.source.json).
 
 ## Measuring launches
 
-[Check release evidence locally](docs/guide/IMPACT.md) and optionally share a minimal report. The CLI sends nothing. These commands require the source checkout until released on npm.
+[Check release evidence locally](docs/guide/IMPACT.md) and optionally share a minimal report. Automatic reporting is off by default. Use `kontextstack reporting status --project .`
+to check your choice. You can opt in per project to share successful checks and
+accepted releases with or without a linked account. Set `KONTEXTSTACK_OFFLINE=1`
+to pause reporting or use `kontextstack reporting disable --project .` to stop
+and discard pending reports.
